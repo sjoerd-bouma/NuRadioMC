@@ -18,6 +18,9 @@ jobs:
   unit-tests:
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name }}
     uses: ./.github/workflows/run_tests.yaml
+    with:
+      python_version: "3.10"
+      os: ubuntu-latest
   
   docs:
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name }}
