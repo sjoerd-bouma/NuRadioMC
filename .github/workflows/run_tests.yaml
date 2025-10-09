@@ -34,7 +34,7 @@ jobs:
   setup:
     name: Setup environment and Linting
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
+      group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
       cancel-in-progress: true
 
     runs-on: ${{ inputs.os || 'ubuntu-latest' }}
