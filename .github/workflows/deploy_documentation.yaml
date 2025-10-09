@@ -2,13 +2,14 @@ name: Deploy Documentation
 
 on: [push, pull_request, workflow_dispatch]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    concurrency:
-      group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-      cancel-in-progress: true
-
 
     steps:
       - uses: actions/checkout@v4 # get the develop branch

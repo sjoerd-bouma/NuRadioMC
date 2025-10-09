@@ -30,12 +30,13 @@ on:
 env: # set the python_version to 3.10 if the workflow is not triggered by workflow_call or workflow_dispatch
   PYTHON_VERSION: ${{ inputs.python_version || '3.10' }}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   setup:
     name: Setup environment and Linting
-    concurrency:
-      group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-      cancel-in-progress: true
 
     runs-on: ${{ inputs.os || 'ubuntu-latest' }}
 
@@ -45,6 +46,12 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+
+    - name: Print debug info
+      run: |
+        echo "${{ github.workflow }}-${{ github.head_ref || github.ref }}"
+        echo "${{ github.base_ref || github.ref }}"
+        echo "${{ github.ref }}"
 
     - name: Set up Python [${{ env.PYTHON_VERSION }}]
       uses: actions/setup-python@v5
