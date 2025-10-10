@@ -1,12 +1,15 @@
 name: Deploy Documentation
 
-on: [push, pull_request, workflow_dispatch]
+on: [workflow_dispatch, workflow_call]
+
+
+concurrency:
+  group: documentation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
-
 
     steps:
       - uses: actions/checkout@v4 # get the develop branch
